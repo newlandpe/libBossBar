@@ -65,7 +65,11 @@ final class BossBar{
 
 	/** @return list<Player> */
 	public function getPlayers() : array{
-		return iterator_to_array($this->players, false);
+		$players = [];
+		foreach($this->players as $player => $_){
+			$players[] = $player;
+		}
+		return $players;
 	}
 
 	public function showTo(Player $player) : self{
