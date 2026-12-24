@@ -1,0 +1,9 @@
+---
+branches:
+- main
+projects:
+  libBossBar:
+    path: ""
+    type: library
+    model: virion
+...
