@@ -22,8 +22,8 @@ final class BossBar{
 	private int $id;
 	private string $title;
 	private float $progress;
-	private BossBarColor $color;
-	private BossBarOverlay $overlay;
+	private int $color;
+	private int $overlay;
 
 	/** @var WeakMap<Player, true> */
 	private WeakMap $players;
@@ -31,8 +31,8 @@ final class BossBar{
 	public function __construct(
 		string $title = "",
 		float $progress = 1.0,
-		BossBarColor $color = BossBarColor::PURPLE,
-		BossBarOverlay $overlay = BossBarOverlay::PROGRESS
+		int $color = BossBarColor::PURPLE,
+		int $overlay = BossBarOverlay::PROGRESS
 	){
 		$this->setProgressValue($progress);
 		$this->id = Entity::nextRuntimeId();
@@ -55,11 +55,11 @@ final class BossBar{
 		return $this->progress;
 	}
 
-	public function getColor() : BossBarColor{
+	public function getColor() : int{
 		return $this->color;
 	}
 
-	public function getOverlay() : BossBarOverlay{
+	public function getOverlay() : int{
 		return $this->overlay;
 	}
 
@@ -124,13 +124,13 @@ final class BossBar{
 		return $this;
 	}
 
-	public function setColor(BossBarColor $color) : self{
+	public function setColor(int $color) : self{
 		$this->color = $color;
 		$this->sendProperties();
 		return $this;
 	}
 
-	public function setOverlay(BossBarOverlay $overlay) : self{
+	public function setOverlay(int $overlay) : self{
 		$this->overlay = $overlay;
 		$this->sendProperties();
 		return $this;
