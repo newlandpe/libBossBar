@@ -62,22 +62,25 @@ Progress values must be between `0.0` and `1.0`. Color and overlay values use th
 
 ### `Newlandpe\BossBar\BossBar`
 
-- `__construct(string $title = "", float $progress = 1.0, BossBarColor $color = BossBarColor::PURPLE, BossBarOverlay $overlay = BossBarOverlay::PROGRESS)`
-- `showTo(Player $player) : self`
-- `showToAll(array $players) : self`
-- `hideFrom(Player $player) : self`
-- `hideFromAll() : self`
-- `setTitle(string $title) : self`
-- `setProgress(float $progress) : self`
-- `setColor(BossBarColor $color) : self`
-- `setOverlay(BossBarOverlay $overlay) : self`
-- `getTitle() : string`
-- `getProgress() : float`
-- `getColor() : BossBarColor`
-- `getOverlay() : BossBarOverlay`
-- `getPlayers() : array`
+Represents a client-side Bedrock boss bar that can be shown to multiple players.
 
-The bar sends updates only to players currently shown that bar. `hideFromAll()` clears its current audience; the same bar can be shown again later.
+- `__construct(string $title = "", float $progress = 1.0, BossBarColor $color = BossBarColor::PURPLE, BossBarOverlay $overlay = BossBarOverlay::PROGRESS)`: Creates a boss bar with the given title, progress, color, and overlay.
+- `getId(): int`: Returns the unique runtime ID assigned to this boss bar.
+- `showTo(Player $player): self`: Shows this bar to a player.
+- `showToAll(array $players): self`: Shows this bar to each player in the array.
+- `hideFrom(Player $player): self`: Hides this bar from a player who is currently viewing it.
+- `hideFromAll(): self`: Hides this bar from every current viewer.
+- `setTitle(string $title): self`: Changes the title for all current viewers.
+- `setProgress(float $progress): self`: Changes the progress for all current viewers. The value must be finite and between `0.0` and `1.0`.
+- `setColor(BossBarColor $color): self`: Changes the bar color for all current viewers.
+- `setOverlay(BossBarOverlay $overlay): self`: Changes the overlay style for all current viewers.
+- `getTitle(): string`: Returns the current title.
+- `getProgress(): float`: Returns the current progress value.
+- `getColor(): BossBarColor`: Returns the current bar color.
+- `getOverlay(): BossBarOverlay`: Returns the current overlay style.
+- `getPlayers(): array`: Returns the players currently viewing this bar.
+
+The bar sends updates only to connected players currently viewing it. `hideFromAll()` clears its audience, and the same instance can be shown again later.
 
 ## License
 
