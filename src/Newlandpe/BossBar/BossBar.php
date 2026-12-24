@@ -22,8 +22,8 @@ final class BossBar{
 	private int $id;
 	private string $title;
 	private float $progress;
-	private int $color;
-	private int $overlay;
+	private int|BossBarColor $color;
+	private int|BossBarOverlay $overlay;
 
 	/** @var WeakMap<Player, true> */
 	private WeakMap $players;
@@ -31,8 +31,8 @@ final class BossBar{
 	public function __construct(
 		string $title = "",
 		float $progress = 1.0,
-		int $color = BossBarColor::PURPLE,
-		int $overlay = BossBarOverlay::PROGRESS
+		int|BossBarColor $color = BossBarColor::PURPLE,
+		int|BossBarOverlay $overlay = BossBarOverlay::PROGRESS
 	){
 		$this->setProgressValue($progress);
 		$this->id = Entity::nextRuntimeId();
@@ -55,11 +55,11 @@ final class BossBar{
 		return $this->progress;
 	}
 
-	public function getColor() : int{
+	public function getColor() : int|BossBarColor{
 		return $this->color;
 	}
 
-	public function getOverlay() : int{
+	public function getOverlay() : int|BossBarOverlay{
 		return $this->overlay;
 	}
 
@@ -78,6 +78,7 @@ final class BossBar{
 		}
 
 		$this->players[$player] = true;
+		// PMMP 5.44 uses integer constants; newer releases use enum cases.
 		$this->send($player, BossEventPacket::show($this->id, $this->title, $this->progress, $this->color, $this->overlay));
 		return $this;
 	}
@@ -124,13 +125,13 @@ final class BossBar{
 		return $this;
 	}
 
-	public function setColor(int $color) : self{
+	public function setColor(int|BossBarColor $color) : self{
 		$this->color = $color;
 		$this->sendProperties();
 		return $this;
 	}
 
-	public function setOverlay(int $overlay) : self{
+	public function setOverlay(int|BossBarOverlay $overlay) : self{
 		$this->overlay = $overlay;
 		$this->sendProperties();
 		return $this;
