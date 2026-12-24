@@ -9,7 +9,7 @@
 - **Independent Boss Bars**: Each instance gets a unique runtime ID, so one player can see several bars.
 - **Player Visibility**: Show a bar to one player or a group, then hide it from one or all viewers.
 - **Live Updates**: Change the title, progress, color, or overlay after showing the bar.
-- **Protocol Integration**: Uses `BossEventPacket` and the `BossBarColor` and `BossBarOverlay` types.
+- **Protocol Integration**: Uses `BossEventPacket` and the integer `BossBarColor` and `BossBarOverlay` constants.
 - **Progress Validation**: Values must be finite and between `0.0` and `1.0`; invalid values throw `InvalidArgumentException`.
 - **Weak Player Tracking**: A `WeakMap` tracks viewers without keeping disconnected players alive.
 
@@ -56,7 +56,7 @@ function showWelcomeBar(Player $player) : void{
 }
 ```
 
-Progress values must be between `0.0` and `1.0`. Color and overlay values use the enums provided by the target PocketMine-MP or Axolotl-PM build.
+Progress values must be between `0.0` and `1.0`. Color and overlay values use the integer constants provided by the target PocketMine-MP or Axolotl-PM build.
 
 ## API Reference
 
@@ -64,7 +64,7 @@ Progress values must be between `0.0` and `1.0`. Color and overlay values use th
 
 Represents a client-side Bedrock boss bar that can be shown to multiple players.
 
-- `__construct(string $title = "", float $progress = 1.0, BossBarColor $color = BossBarColor::PURPLE, BossBarOverlay $overlay = BossBarOverlay::PROGRESS)`: Creates a boss bar with the given title, progress, color, and overlay.
+- `__construct(string $title = "", float $progress = 1.0, int $color = BossBarColor::PURPLE, int $overlay = BossBarOverlay::PROGRESS)`: Creates a boss bar with the given title, progress, color, and overlay.
 - `getId(): int`: Returns the unique runtime ID assigned to this boss bar.
 - `showTo(Player $player): self`: Shows this bar to a player.
 - `showToAll(array $players): self`: Shows this bar to each player in the array.
@@ -72,12 +72,12 @@ Represents a client-side Bedrock boss bar that can be shown to multiple players.
 - `hideFromAll(): self`: Hides this bar from every current viewer.
 - `setTitle(string $title): self`: Changes the title for all current viewers.
 - `setProgress(float $progress): self`: Changes the progress for all current viewers. The value must be finite and between `0.0` and `1.0`.
-- `setColor(BossBarColor $color): self`: Changes the bar color for all current viewers.
-- `setOverlay(BossBarOverlay $overlay): self`: Changes the overlay style for all current viewers.
+- `setColor(int $color): self`: Changes the bar color for all current viewers.
+- `setOverlay(int $overlay): self`: Changes the overlay style for all current viewers.
 - `getTitle(): string`: Returns the current title.
 - `getProgress(): float`: Returns the current progress value.
-- `getColor(): BossBarColor`: Returns the current bar color.
-- `getOverlay(): BossBarOverlay`: Returns the current overlay style.
+- `getColor(): int`: Returns the current bar color.
+- `getOverlay(): int`: Returns the current overlay style.
 - `getPlayers(): array`: Returns the players currently viewing this bar.
 
 The bar sends updates only to connected players currently viewing it. `hideFromAll()` clears its audience, and the same instance can be shown again later.
