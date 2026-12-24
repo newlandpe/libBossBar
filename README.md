@@ -58,7 +58,7 @@ function showWelcomeBar(Player $player) : void{
 
 Progress values must be between `0.0` and `1.0`. Color and overlay values use the enums provided by the target PocketMine-MP or Axolotl-PM build.
 
-## API
+## API Reference
 
 ### `Newlandpe\BossBar\BossBar`
 
