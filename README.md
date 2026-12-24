@@ -78,3 +78,7 @@ Progress values must be between `0.0` and `1.0`. Color and overlay values use th
 - `getPlayers() : array`
 
 The bar sends updates only to players currently shown that bar. `hideFromAll()` clears its current audience; the same bar can be shown again later.
+
+## License
+
+This library is licensed under the CSSM Unlimited License v2.0 (CSSM-ULv2). Please note that this is a custom license. See the [LICENSE](LICENSE) file for details.
