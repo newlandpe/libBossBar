@@ -32,8 +32,7 @@ final class BossBar{
 		string $title = "",
 		float $progress = 1.0,
 		int|BossBarColor $color = BossBarColor::PURPLE,
-		int|BossBarOverlay $overlay = BossBarOverlay::PROGRESS,
-		private bool $usePlayerActorId = false
+		int|BossBarOverlay $overlay = BossBarOverlay::PROGRESS
 	){
 		$this->setProgressValue($progress);
 		$this->id = Entity::nextRuntimeId();
@@ -158,7 +157,7 @@ final class BossBar{
 	}
 
 	private function getActorId(Player $player) : int{
-		return $this->usePlayerActorId ? $player->getId() : $this->id;
+		return $player->getId();
 	}
 
 	private function send(Player $player, BossEventPacket $packet) : void{
