@@ -6,7 +6,7 @@
 
 ## Features
 
-- **Independent Boss Bars**: Each instance gets a unique runtime ID, so one player can see several bars.
+- **Player-Scoped Boss Bars**: Each viewer's actor ID is used for the packets sent to that player.
 - **Player Visibility**: Show a bar to one player or a group, then hide it from one or all viewers.
 - **Live Updates**: Change the title, progress, color, or overlay after showing the bar.
 - **Protocol Integration**: Uses `BossEventPacket` and the color and overlay values provided by PocketMine-MP or Axolotl-PM.
@@ -58,6 +58,8 @@ function showWelcomeBar(Player $player) : void{
 
 Progress values must be between `0.0` and `1.0`. Pass color and overlay constants from the target PocketMine-MP or Axolotl-PM build. Older builds expose these constants as integers; newer builds expose them as enum cases.
 
+The Bedrock protocol identifies a boss bar by actor ID. Since this library uses each viewer's actor ID, show at most one bar to a player at a time; multiple bars sent to the same player share that protocol ID.
+
 ## API Reference
 
 ### `Newlandpe\BossBar\BossBar`
@@ -65,7 +67,7 @@ Progress values must be between `0.0` and `1.0`. Pass color and overlay constant
 Represents a client-side Bedrock boss bar that can be shown to multiple players.
 
 - `__construct(string $title = "", float $progress = 1.0, int|BossBarColor $color = BossBarColor::PURPLE, int|BossBarOverlay $overlay = BossBarOverlay::PROGRESS)`: Creates a boss bar with the given title, progress, color, and overlay.
-- `getId(): int`: Returns the unique runtime ID assigned to this boss bar.
+- `getId(): int`: Returns the unique runtime ID assigned to this `BossBar` instance.
 - `showTo(Player $player): self`: Shows this bar to a player.
 - `showToAll(array $players): self`: Shows this bar to each player in the array.
 - `hideFrom(Player $player): self`: Hides this bar from a player who is currently viewing it.
