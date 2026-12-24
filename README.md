@@ -1,6 +1,6 @@
 # libBossBar Virion
 
-[![Poggit CI](https://poggit.pmmp.io/ci.shield/newlandpe/libBossBar/libBossBar)](https://poggit.pmmp.io/ci/newlandpe/libBossBar/libBossBar)
+[![Build](https://github.com/newlandpe/libBossBar/actions/workflows/build.yml/badge.svg)](https://github.com/newlandpe/libBossBar/actions/workflows/build.yml)
 
 `libBossBar` is a lightweight virion for creating and updating Bedrock boss bars in PocketMine-MP and Axolotl-PM plugins.
 
