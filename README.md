@@ -6,11 +6,12 @@
 
 ## Features
 
-- Create independent boss bars with unique runtime IDs.
-- Show and hide a bar for individual players or a group.
-- Update the title, progress, color, and overlay after showing it.
-- Use the current `BossEventPacket` API and `BossBarColor` and `BossBarOverlay` enums.
-- Track players with weak references so disconnected players are not kept alive by a bar.
+- **Independent Boss Bars**: Each instance gets a unique runtime ID, so one player can see several bars.
+- **Player Visibility**: Show a bar to one player or a group, then hide it from one or all viewers.
+- **Live Updates**: Change the title, progress, color, or overlay after showing the bar.
+- **Protocol Integration**: Uses `BossEventPacket` and the `BossBarColor` and `BossBarOverlay` types.
+- **Progress Validation**: Values must be finite and between `0.0` and `1.0`; invalid values throw `InvalidArgumentException`.
+- **Weak Player Tracking**: A `WeakMap` tracks viewers without keeping disconnected players alive.
 
 ## Installation
 
