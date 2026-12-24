@@ -32,7 +32,8 @@ final class BossBar{
 		string $title = "",
 		float $progress = 1.0,
 		int|BossBarColor $color = BossBarColor::PURPLE,
-		int|BossBarOverlay $overlay = BossBarOverlay::PROGRESS
+		int|BossBarOverlay $overlay = BossBarOverlay::PROGRESS,
+		private bool $usePlayerActorId = false
 	){
 		$this->setProgressValue($progress);
 		$this->id = Entity::nextRuntimeId();
@@ -79,7 +80,7 @@ final class BossBar{
 
 		$this->players[$player] = true;
 		// PMMP 5.44 uses integer constants; newer releases use enum cases.
-		$this->send($player, BossEventPacket::show($this->id, $this->title, $this->progress, $this->color, $this->overlay));
+		$this->send($player, BossEventPacket::show($this->getActorId($player), $this->title, $this->progress, $this->color, $this->overlay));
 		return $this;
 	}
 
@@ -94,7 +95,7 @@ final class BossBar{
 	public function hideFrom(Player $player) : self{
 		if(isset($this->players[$player])){
 			if($player->isConnected()){
-				$this->send($player, BossEventPacket::hide($this->id));
+				$this->send($player, BossEventPacket::hide($this->getActorId($player)));
 			}
 			unset($this->players[$player]);
 		}
@@ -111,7 +112,7 @@ final class BossBar{
 	public function setTitle(string $title) : self{
 		$this->title = $title;
 		foreach($this->connectedPlayers() as $player){
-			$this->send($player, BossEventPacket::title($this->id, $title));
+			$this->send($player, BossEventPacket::title($this->getActorId($player), $title));
 		}
 		return $this;
 	}
@@ -120,7 +121,7 @@ final class BossBar{
 		$this->setProgressValue($progress);
 		$this->progress = $progress;
 		foreach($this->connectedPlayers() as $player){
-			$this->send($player, BossEventPacket::healthPercent($this->id, $progress));
+			$this->send($player, BossEventPacket::healthPercent($this->getActorId($player), $progress));
 		}
 		return $this;
 	}
@@ -152,8 +153,12 @@ final class BossBar{
 
 	private function sendProperties() : void{
 		foreach($this->connectedPlayers() as $player){
-			$this->send($player, BossEventPacket::properties($this->id, $this->color, $this->overlay));
+			$this->send($player, BossEventPacket::properties($this->getActorId($player), $this->color, $this->overlay));
 		}
+	}
+
+	private function getActorId(Player $player) : int{
+		return $this->usePlayerActorId ? $player->getId() : $this->id;
 	}
 
 	private function send(Player $player, BossEventPacket $packet) : void{
